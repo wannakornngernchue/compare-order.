@@ -296,6 +296,12 @@ table.gt{font-size:14px}
 .pgb table{width:100%;border-collapse:collapse}.pgb td,.pgb th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}.pgb td.n{text-align:right;font-weight:700;font-size:16px}.pgb select{width:100%;max-width:340px}.pgb .smp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pgb .bo{color:var(--bo)}
 .ovb{background:var(--surface);border-radius:20px;border-top:4px solid var(--c3);box-shadow:var(--shadow);padding:22px;max-width:760px;width:100%;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .osl{display:flex;flex-direction:column;gap:8px}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 14px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);font-size:14px}
+.qbar .qv{font-weight:700;font-size:16px}.qbar .qmeter{flex:0 0 180px;height:10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden}.qbar .qmeter i{display:block;height:100%;background:var(--c2)}
+.qbar.full .qmeter i{background:var(--bo)}.qbar.full .qv{color:var(--bo)}.qbar input{width:80px}
+.qnotes{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.qn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px}
+.qn.req{border-color:var(--warn);background:var(--warn-soft)}.qn.ok{border-color:var(--ok);background:var(--ok-soft)}.qn b{font-weight:700}.qn input{width:80px}.qn .sp{flex:1}
+.qbig{font-size:40px;line-height:1}
 .btn.xadd{background:var(--c3);border:0;color:#fff;font-weight:700;font-size:15px;padding:10px 18px 10px 12px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 18px -8px var(--c3);white-space:nowrap}
 .btn.xadd:hover:not(:disabled){filter:brightness(1.08)}.btn.xadd[hidden]{display:none}
 .xplus{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:rgba(255,255,255,.25);font-size:19px;line-height:1}
@@ -580,6 +586,8 @@ body.compact .qin{max-width:none}body.compact .spn{width:12px}body.compact .qc .
       <button class="btn sm" id="dlPlan" type="button" title="ดาวน์โหลด Plan order (.xlsx)">⬇ Excel</button>
       <button class="btn primary" id="saveOrder" type="button">บันทึกการสั่ง</button><span class="hint" id="osInfo"></span>
     </div>
+    <div class="qbar" id="quotaBar" hidden></div>
+    <div class="qnotes" id="qNotes" hidden></div>
     <div class="bar">
       <div class="chips" id="chips3"></div>
       <label class="hint" for="f3sel">แสดง</label><select id="f3sel" aria-label="ตัวกรอง"></select>
@@ -598,6 +606,7 @@ body.compact .qin{max-width:none}body.compact .spn{width:12px}body.compact .qc .
     </tr></thead><tbody id="tb3"></tbody></table></div>
     <span class="hint" id="s3msg"></span>
     <datalist id="osReasons"></datalist>
+    <div class="ov" id="qPanel" hidden role="dialog" aria-modal="true" aria-label="ตู้เต็ม"><div class="ovb" id="qBody"></div></div>
     <div class="ov" id="xPanel" hidden role="dialog" aria-modal="true" aria-label="เพิ่มสินค้าที่ไม่มีในรายการ"><div class="ovb" id="xBody"></div></div>
     <div class="ov" id="osPanel" hidden role="dialog" aria-modal="true" aria-label="บันทึกการสั่ง"><div class="ovb" id="osBody"></div></div>
   </section>
@@ -1407,7 +1416,7 @@ function renderS3(){
   sortBody('tb3');
   document.querySelectorAll('#tb3 tr[data-code]').forEach(tr=>{const it=S.rows.find(i=>i.code===tr.dataset.code);if(it)applyState(tr,it)});
   $('xAddBtn').hidden=!S.run||isLocked(S.run);
-  fillWho();updateProg();renderOS();fitSoon();}
+  fillWho();updateProg();renderOS();paintQuota();fitSoon();}
 const ICON={
   pen:'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M11.3 1.7a1.5 1.5 0 0 1 2.1 0l.9.9a1.5 1.5 0 0 1 0 2.1L5.6 13.4 2 14l.6-3.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 3l3 3" stroke="currentColor" stroke-width="1.5"/></svg>',
   ok:'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -1431,7 +1440,7 @@ function qtyCell(i){
   else if(!lock&&i.extra&&!base)h+='<button type="button" class="ib" data-act="xdel" title="ลบสินค้าที่เพิ่มเองนี้ออก" aria-label="ลบ '+esc(code)+' ที่เพิ่มเอง">'+ICON.no+'</button>';
   else if(!lock&&base>0)h+='<button type="button" class="ib" data-act="undoadd" title="ยกเลิกการเพิ่ม" aria-label="ยกเลิกการเพิ่ม '+esc(code)+'">'+ICON.undo+'</button>';
   return h+'</span></div>';}
-function updateProg(){
+function updateProg(){if(typeof paintQuota==='function'&&S.run)setTimeout(()=>{try{paintQuota()}catch(e){}},0);
   const n=S.rows.length,f=S.rows.filter(i=>{const p=S.plans.get(i.code);return p&&p.qty!=null}).length,d=S.rows.filter(i=>isDoneC(i.code)).length;
   $('prog').style.width=(f?d/f*100:0)+'%';
   $('progTxt').innerHTML=n?('<span class="pgl">กรอก Plan แล้ว '+f+' จาก '+n+' รายการ · สั่งแล้ว '+d+' จาก '+f+' ที่กรอก</span><span class="pgs">Plan '+f+'/'+n+' · สั่ง '+d+'/'+f+'</span>'):'';}
@@ -1468,6 +1477,7 @@ $('tb3').addEventListener('change',async e=>{
       if(isDoneP(prev,S.orders.get(code))&&f==='qty'){syncCells();return}
       if(base>0&&f==='qty'&&!(qty>=1)){msg.textContent='จำนวนที่เพิ่มต้องอย่างน้อย 1 ถ้าไม่ต้องการเพิ่มแล้ว ให้กด "ยกเลิกการเพิ่ม"';g('qty').value=prev&&prev.qty!=null?prev.qty:'';return}
       undo=()=>{if(prev)S.plans.set(code,prev);else S.plans.delete(code)};
+      if(f==='qty'){const need=overCap(code,base+(qty||0));if(need>0){g('qty').value=prev&&prev.qty!=null?prev.qty:'';openFull(need);return}}
       if(prev&&prev.extra&&f==='qty'&&!(qty>=1)){msg.textContent='สินค้าที่เพิ่มเองต้องมีจำนวนอย่างน้อย 1 ถ้าไม่ต้องการแล้ว กด × ท้ายช่อง';g('qty').value=prev.qty!=null?prev.qty:'';return}
       if(qty==null&&!note&&!base){S.plans.delete(code);paint();if(S.db)await S.db.doc(id).delete()}
       else{const rec=keepX(prev,{runId:S.runId,code,qty,note,by:S.uid,at:Date.now()});if(prev&&prev.rev){rec.base=base;rec.rev=prev.rev;rec.steps=prev.steps||[]}
@@ -1493,6 +1503,7 @@ function addOk(tr){
   const code=tr.dataset.code,inp=tr.querySelector('[data-add]'),v=Math.round(Number(inp&&inp.value));
   if(!(v>=1)){$('s3msg').textContent='ใส่จำนวนที่จะเพิ่ม อย่างน้อย 1';if(inp)inp.focus();return}
   const p=S.plans.get(code)||{},pq=typeof p.qty==='number'?p.qty:0;
+  {const need=overCap(code,pBase(p)+pq+v);if(need>0){openFull(need);return}}
   writePlan(code,keepX(p,{runId:S.runId,code,qty:v,note:p.note||'',by:S.uid,at:Date.now(),base:pBase(p)+pq,rev:pRev(p)+1,steps:[...(p.steps||[]),pq]}),'เพิ่ม Plan แล้ว');}
 $('tb3').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;const tr=b.closest('tr'),code=tr.dataset.code,act=b.dataset.act;
@@ -1705,6 +1716,7 @@ async function selectRun(id){
   rebuildRows();renderS3();
   if(S.db&&id!=='local'){
     const bad=()=>{$('s3msg').textContent='อ่านข้อมูล Plan order ไม่ได้ในขณะนี้'};
+    watchQReq(id);
     S.unsubPlans=S.db.collection('plans').where('runId','==',id).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>{const x=d.data();if(x)m.set(x.code,x)});S.plans=m;if(rebuildRows())renderS3();else syncCells()},bad);
     S.unsubOrders=S.db.collection('orders').where('runId','==',id).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>{const x=d.data();if(x)m.set(x.code,x)});S.orders=m;syncCells()},bad);}}
 
@@ -1963,7 +1975,7 @@ function startRuns(){
   runsUnsub=S.db.collection('runs').orderBy('createdAt','desc').limit(30).onSnapshot(snap=>{
     $('localNote').hidden=true;
     S.runs=snap.docs.map(d=>({id:d.id,...d.data()}));if(S.step===1)fillBaseRuns();if(S.step===4&&!S.hid&&!S.hr.list)renderHist();
-    if(S.step===3){const keep=S.runs.some(r=>r.id===S.runId)?S.runId:(S.runs[0]&&S.runs[0].id);renderRunSel();if(keep!==S.runId||!S.run)selectRun(keep);else{S.run=S.runs.find(r=>r.id===S.runId);$('runSel').value=S.runId;renderOS()}}
+    if(S.step===3){const keep=S.runs.some(r=>r.id===S.runId)?S.runId:(S.runs[0]&&S.runs[0].id);renderRunSel();if(keep!==S.runId||!S.run)selectRun(keep);else{S.run=S.runs.find(r=>r.id===S.runId);$('runSel').value=S.runId;renderOS();paintQuota()}}
   },e=>{showNote('อ่านข้อมูลไม่ได้ ('+esc(e&&e.code||'error')+') ตรวจว่าวางกฎความปลอดภัยครบ (ขั้นที่ 5) แล้วรีเฟรชหน้า')});}
 function stopAll(){if(reasonsUnsub){reasonsUnsub();reasonsUnsub=null}if(xrUnsub){xrUnsub();xrUnsub=null}if(runsUnsub){runsUnsub();runsUnsub=null}if(memUnsub){memUnsub();memUnsub=null}}
 async function showLogin(msg){
@@ -2134,6 +2146,114 @@ $('xBody').addEventListener('click',e=>{const del=e.target.closest('[data-xdel]'
   else if(id==='xGo')xGoto(e.target.dataset.code);
   else if(id==='xAddR'){const x=$('xNew'),v=x.value.trim().replace(/\s+/g,' ');if(!v)return;if(S.xreasons.includes(v)){$('xMsg').textContent='มี "'+v+'" ในรายการแล้ว';return}
     x.value='';saveXReasons([...S.xreasons,v]);$('xReason').value=v;$('xReason').dataset.prev=v;x.focus();xCheck()}});
+
+/* ---- pallet quota per round (ตู้): system staff set how many pallets the container takes; the store's Plan order may not go past it.
+   Counting: full pallets = Plan ÷ Packkey (cases per pallet), rounded down; loose cases of items with the same Packkey are added up and every full Packkey of them is one more pallet; what is left stays loose cases (not counted toward the quota).
+   Requests and "เสร็จแล้ว" notices are docs in plans/ with reqRun (members may write plans; the round's plan listener never sees them, it reads runId). ---- */
+const capOf=()=>S.run&&typeof S.run.palletCap==='number'?S.run.palletCap:null;
+const pkOf=i=>{const k=num(i&&i.pack);return k>0?k:0};
+/* loose cases of items with the SAME Packkey are pooled: every full Packkey of pooled loose cases is one more pallet */
+function palletUse(ov){let pal=0,loose=0;const pool=new Map();
+  S.rows.forEach(i=>{const q=ov&&ov.code===i.code?ov.total:planTotal(S.plans.get(i.code));if(!(q>0))return;const k=pkOf(i);
+    if(k){pal+=Math.floor(q/k);pool.set(k,(pool.get(k)||0)+q%k)}else loose+=q});
+  pool.forEach((r,k)=>{pal+=Math.floor(r/k);loose+=r%k});
+  return{pal,loose}}
+S.qreq=[];let qreqUnsub=null;
+function paintQuota(){
+  const bar=$('quotaBar');if(!S.run){bar.hidden=true;$('qNotes').hidden=true;return}
+  const cap=capOf(),u=palletUse(),lock=isLocked(S.run),admin=S.canEdit;
+  if(document.activeElement&&document.activeElement.id==='capIn'){paintQNotes();return}
+  if(cap==null&&!admin){bar.hidden=true}else{
+    bar.hidden=false;bar.classList.toggle('full',cap!=null&&u.pal>=cap);
+    const pct=cap?Math.min(100,u.pal/cap*100):0;
+    bar.innerHTML='<b>ตู้รอบนี้</b>'+
+      (admin&&!lock?'<label class="hint" for="capIn">ใส่ได้</label><input type="text" id="capIn" inputmode="numeric" value="'+(cap==null?'':cap)+'" placeholder="–" aria-label="จำนวนพาเลทที่ใส่ได้"><span class="hint">พาเลท</span><button type="button" class="btn sm" id="capSave">บันทึก</button>'
+        :'<span>ใส่ได้ <b>'+(cap==null?'–':fmt(cap))+'</b> พาเลท</span>')+
+      (cap!=null?'<span class="qmeter" aria-hidden="true"><i style="width:'+pct+'%"></i></span><span class="qv">ใช้ไป '+fmt(u.pal)+' / '+fmt(cap)+' พาเลท</span><span class="hint">+ ลังเศษ '+fmt(u.loose)+' ลัง · เหลือ '+fmt(Math.max(0,cap-u.pal))+' พาเลท</span>'
+        :'<span class="hint">ยังไม่ได้กำหนด หน้าร้านกรอกได้ไม่จำกัด · ใช้ไป '+fmt(u.pal)+' พาเลท + '+fmt(u.loose)+' ลัง</span>')+
+      (!admin&&!lock&&cap!=null?'<span class="sp"></span><button type="button" class="btn sm" id="qDoneBtn">แจ้งฝ่ายระบบว่ากรอกเสร็จแล้ว</button>':'')}
+  paintQNotes();}
+function qWho(id){return S.names&&S.names[id]||'หน้าร้าน'}
+function paintQNotes(){
+  const box=$('qNotes'),admin=S.canEdit,lock=isLocked(S.run);let h='';
+  const list=S.qreq.slice().sort((a,b)=>b.at-a.at);
+  if(admin){
+    list.filter(r=>r.kind==='req'&&r.status==='pending').forEach(r=>{
+      h+='<div class="qn req" data-q="'+esc(r.id)+'"><span>🔔 <b>'+esc(qWho(r.by))+'</b> ขอเพิ่ม <b>'+fmt(r.n)+'</b> พาเลท · '+when(r.at)+'</span><span class="sp"></span>'+
+        (lock?'<span class="hint">รอบล็อกแล้ว</span>':'<button type="button" class="btn sm primary" data-qa="ok">อนุมัติ +'+fmt(r.n)+'</button><button type="button" class="btn sm" data-qa="no">ไม่อนุมัติ</button>'+
+        '<span class="qpart" hidden><label class="hint">ใส่ได้อีก</label><input type="text" inputmode="numeric" data-qg placeholder="0"><span class="hint">พาเลท</span><button type="button" class="btn sm" data-qa="part">บันทึก</button></span>')+'</div>'});
+    list.filter(r=>r.kind==='done'&&!r.seen).forEach(r=>{
+      h+='<div class="qn ok" data-q="'+esc(r.id)+'"><span>✅ <b>'+esc(qWho(r.by))+'</b> บันทึกข้อมูลเสร็จแล้ว · '+when(r.at)+'</span><span class="sp"></span><button type="button" class="btn sm" data-qa="seen">รับทราบ</button></div>'});
+  }else{
+    list.filter(r=>r.kind==='req'&&r.by===S.uid&&!r.seenStore).forEach(r=>{
+      const t=r.status==='pending'?'⏳ ขอเพิ่ม <b>'+fmt(r.n)+'</b> พาเลท · รอฝ่ายระบบอนุมัติ'
+        :r.status==='approved'?'✅ ฝ่ายระบบอนุมัติเพิ่ม <b>'+fmt(r.grant)+'</b> พาเลทแล้ว กรอกเพิ่มได้เลย'
+        :(r.grant>0?'ℹ️ ไม่อนุมัติตามที่ขอ แต่ฝ่ายระบบให้เพิ่มได้อีก <b>'+fmt(r.grant)+'</b> พาเลท':'❌ ฝ่ายระบบไม่อนุมัติ ตู้เต็มแล้ว ใส่เพิ่มไม่ได้');
+      h+='<div class="qn '+(r.status==='pending'?'req':'ok')+'" data-q="'+esc(r.id)+'"><span>'+t+'</span><span class="sp"></span>'+(r.status==='pending'?'':'<button type="button" class="btn sm" data-qa="seenS">รับทราบ</button>')+'</div>'})}
+  box.innerHTML=h;box.hidden=!h;
+  const pend=admin?list.filter(r=>(r.kind==='req'&&r.status==='pending')||(r.kind==='done'&&!r.seen)).length:0;
+  document.title=(pend?'('+pend+') ':'')+document.title.replace(/^\(\d+\) /,'');}
+function watchQReq(id){if(qreqUnsub){qreqUnsub();qreqUnsub=null}S.qreq=[];
+  if(!S.db||!id||id==='local'){paintQuota();return}
+  let first=true;
+  qreqUnsub=S.db.collection('plans').where('reqRun','==',id).onSnapshot(snap=>{
+    const before=new Map(S.qreq.map(r=>[r.id,r]));
+    S.qreq=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(!first){S.qreq.forEach(r=>{const o=before.get(r.id);
+      if(S.canEdit&&!o)$('s3msg').textContent=r.kind==='req'?'🔔 หน้าร้านขอเพิ่ม '+r.n+' พาเลท':'✅ หน้าร้านบันทึกข้อมูลเสร็จแล้ว';
+      if(!S.canEdit&&o&&o.status==='pending'&&r.status!=='pending'&&r.by===S.uid)$('s3msg').textContent=r.status==='approved'?'✅ ฝ่ายระบบอนุมัติเพิ่ม '+r.grant+' พาเลท':'ℹ️ ฝ่ายระบบตอบคำขอเพิ่มพาเลทแล้ว'})}
+    first=false;nameOf(S.qreq.map(r=>r.by)).then(()=>paintQNotes(),()=>{});paintQNotes()},()=>{});}
+async function qWrite(id,rec){const i=S.qreq.findIndex(r=>r.id===id);if(i>=0)S.qreq[i]=Object.assign({},S.qreq[i],rec);else S.qreq.push(Object.assign({id},rec));paintQNotes();
+  if(S.db)await S.db.doc('plans/'+id).set(rec,{merge:true})}
+async function setCap(n,add){
+  const cap=add?(capOf()||0)+n:n;S.run.palletCap=cap;paintQuota();
+  if(S.db&&S.runId!=='local'){const FV=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue;
+    await S.db.doc('runs/'+S.runId).update({palletCap:add&&FV&&FV.increment?FV.increment(n):cap})}}
+/* the store hits the quota: "ตู้เต็ม" with two ways out */
+function openFull(need){
+  const cap=capOf(),u=palletUse();S.qNeed=need;
+  $('qBody').innerHTML='<div class="qbig" aria-hidden="true">🚚</div><h2>ตู้เต็ม</h2>'+
+    '<p>รอบนี้ใส่ได้ <b>'+fmt(cap)+'</b> พาเลท ใช้ไปแล้ว <b>'+fmt(u.pal)+'</b> พาเลท'+(need>0?' · รายการนี้ต้องใช้เพิ่มอีก <b>'+fmt(need)+'</b> พาเลท':'')+'</p>'+
+    '<p class="hint">ตัวเลขที่เพิ่งกรอกยังไม่ถูกบันทึก</p>'+
+    '<div class="qask" id="qAsk" hidden><div class="bar"><label for="qAskN">ขอเพิ่ม</label><input type="text" id="qAskN" inputmode="numeric" value="'+(need>0?need:1)+'" style="width:90px"><span>พาเลท</span><button type="button" class="btn primary" id="qAskSend">ส่งคำขอ</button></div></div>'+
+    '<p class="hint" id="qMsg"></p>'+
+    '<div class="bar"><button type="button" class="btn primary" id="qAskBtn">แจ้งขอเพิ่มพาเลท</button><button type="button" class="btn" id="qDone">เสร็จแล้ว</button><button type="button" class="btn" id="qClose">ปิด</button></div>';
+  $('qPanel').hidden=false;}
+function qClose(){$('qPanel').hidden=true}
+async function sendDone(){
+  try{await qWrite('qd__'+S.runId+'__'+Date.now(),{reqRun:S.runId,kind:'done',by:S.uid,at:Date.now(),seen:false});$('s3msg').textContent='แจ้งฝ่ายระบบแล้วว่ากรอกเสร็จ ✓'}
+  catch(e){$('s3msg').textContent='แจ้งไม่สำเร็จ ลองใหม่อีกครั้ง'}}
+$('qBody').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='qClose')qClose();
+  else if(id==='qAskBtn'){$('qAsk').hidden=false;$('qAskN').focus();$('qAskN').select()}
+  else if(id==='qDone'){qClose();sendDone()}
+  else if(id==='qAskSend'){const n=parseInt($('qAskN').value,10);if(!(n>=1)){$('qMsg').textContent='ใส่จำนวนพาเลทอย่างน้อย 1';return}
+    try{await qWrite('qr__'+S.runId+'__'+Date.now(),{reqRun:S.runId,kind:'req',n,status:'pending',by:S.uid,at:Date.now()});qClose();$('s3msg').textContent='ส่งคำขอเพิ่ม '+n+' พาเลทแล้ว รอฝ่ายระบบอนุมัติ'}
+    catch(err){$('qMsg').textContent='ส่งคำขอไม่สำเร็จ ลองใหม่อีกครั้ง'}}});
+$('qBody').addEventListener('input',e=>{if(e.target.id==='qAskN')e.target.value=e.target.value.replace(/\D+/g,'')});
+$('qBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='qAskN'){e.preventDefault();$('qAskSend').click()}if(e.key==='Escape')qClose()});
+$('quotaBar').addEventListener('click',async e=>{
+  if(e.target.id==='qDoneBtn')sendDone();
+  else if(e.target.id==='capSave'){const v=$('capIn').value.trim(),n=v===''?null:parseInt(v,10);
+    if(v!==''&&!(n>=0)){$('s3msg').textContent='ใส่จำนวนพาเลทเป็นตัวเลข';return}
+    try{if(n==null){S.run.palletCap=null;paintQuota();if(S.db&&S.runId!=='local'){const FV=firebase.firestore.FieldValue;await S.db.doc('runs/'+S.runId).update({palletCap:FV.delete()})}}
+      else await setCap(n,false);$('s3msg').textContent='บันทึกจำนวนพาเลทแล้ว ✓'}
+    catch(err){$('s3msg').textContent='บันทึกไม่ได้ ลองใหม่อีกครั้ง'}}});
+$('quotaBar').addEventListener('input',e=>{if(e.target.id==='capIn')e.target.value=e.target.value.replace(/\D+/g,'')});
+$('quotaBar').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='capIn'){e.preventDefault();$('capSave').click()}});
+$('qNotes').addEventListener('click',async e=>{const b=e.target.closest('[data-qa]');if(!b)return;const row=b.closest('[data-q]'),id=row.dataset.q,r=S.qreq.find(x=>x.id===id);if(!r)return;const a=b.dataset.qa;
+  try{
+    if(a==='ok'){await setCap(r.n,true);await qWrite(id,{status:'approved',grant:r.n,rby:S.uid,rat:Date.now()});$('s3msg').textContent='อนุมัติเพิ่ม '+r.n+' พาเลทแล้ว ✓'}
+    else if(a==='no'){row.querySelector('.qpart').hidden=false;row.querySelector('[data-qg]').focus()}
+    else if(a==='part'){const g=parseInt(row.querySelector('[data-qg]').value||'0',10);if(!(g>=0))return;
+      if(g>0)await setCap(g,true);await qWrite(id,{status:'partial',grant:g,rby:S.uid,rat:Date.now()});$('s3msg').textContent=g>0?'ให้เพิ่มได้อีก '+g+' พาเลท ✓':'แจ้งหน้าร้านว่าใส่เพิ่มไม่ได้แล้ว ✓'}
+    else if(a==='seen')await qWrite(id,{seen:true});
+    else if(a==='seenS')await qWrite(id,{seenStore:true});
+  }catch(err){$('s3msg').textContent='บันทึกไม่ได้ ลองใหม่อีกครั้ง'}});
+$('qNotes').addEventListener('input',e=>{if(e.target.matches('[data-qg]'))e.target.value=e.target.value.replace(/\D+/g,'')});
+/* would this new total for one item push the round past its pallet quota? (system staff are never blocked) */
+function overCap(code,total){const cap=capOf();if(cap==null||S.canEdit)return 0;
+  const now=palletUse().pal,next=palletUse({code,total}).pal;return next>cap&&next>now?next-cap:0}
 paintNet();
 (function init(){
   if(!window.firebase||!FIREBASE_CONFIG.apiKey){
