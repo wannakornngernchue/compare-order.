@@ -296,28 +296,40 @@ table.gt{font-size:14px}
 .pgb table{width:100%;border-collapse:collapse}.pgb td,.pgb th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}.pgb td.n{text-align:right;font-weight:700;font-size:16px}.pgb select{width:100%;max-width:340px}.pgb .smp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pgb .bo{color:var(--bo)}
 .ovb{background:var(--surface);border-radius:20px;border-top:4px solid var(--c3);box-shadow:var(--shadow);padding:22px;max-width:760px;width:100%;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .osl{display:flex;flex-direction:column;gap:8px}
-.qbar{--qc:var(--ok);--qs:var(--ok-soft);display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:16px 20px;margin:0 0 12px;border:2px solid var(--line);border-radius:18px;background:var(--surface)}
-.qbar.q-warn{--qf:#E08A00;--qc:var(--warn);--qs:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 55%,var(--surface))}
-.qbar.q-full{--qc:var(--bo);--qs:var(--bo-soft);border-color:color-mix(in srgb,var(--bo) 55%,var(--surface));background:color-mix(in srgb,var(--bo) 4%,var(--surface))}
-.qbar .qic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:32px;background:var(--qs);flex:none}
-.qbar .qlab{display:flex;flex-direction:column;gap:2px;min-width:130px}.qbar .qlab b{font-size:20px;line-height:1.2}.qbar .qlab span{font-size:14px;color:var(--muted)}
-.qbar .qcapin{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.qbar .qcapin input{width:76px;font-size:18px;font-weight:700;text-align:center}
-.qtrack{position:relative;flex:1 1 300px;min-width:220px;max-width:640px;padding-bottom:22px}
-.qtrack .qtb{height:28px;border-radius:999px;background:var(--surface2);border:2px solid var(--line);overflow:hidden;position:relative}
-.qtrack .qtb i{position:absolute;left:0;top:0;bottom:0;background:var(--qf,var(--qc));border-radius:999px;transition:width .25s}
-.qtrack .qtb s{position:absolute;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
-.qtrack .qtk{position:absolute;left:0;right:0;bottom:0;height:18px;font-size:13px;color:var(--muted)}
-.qtrack .qtk span{position:absolute;transform:translateX(-50%)}.qtrack .qtk span:first-child{transform:none}.qtrack .qtk span:last-child{transform:translateX(-100%);font-weight:700;color:var(--ink)}
-.qbig{display:flex;flex-direction:column;gap:2px}.qbig .n{font-size:36px;font-weight:800;line-height:1}.qbig .n small{font-size:18px;font-weight:600;color:var(--muted)}.qbig .s{font-size:15px;color:var(--muted)}.qbig .s b{color:var(--ink)}
-.qbar.q-full .qbig .n{color:var(--bo)}
-.qside{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.qpill{font-size:16px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap;background:var(--qs);color:var(--qc)}.qbar.q-full .qpill{background:var(--bo);color:#fff}
-.qside .ql{font-size:14px;color:var(--muted)}.qside .ql b{color:var(--ink);font-size:16px}
-.qbar .qdone{font-weight:700}
-@media (max-width:640px){.qside{margin-left:0;align-items:flex-start}.qbig .n{font-size:30px}}
+.appver{align-self:center;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:2px}
+.qbar{--g1:#34D399;--g2:#10B981;--sc:#047857;--sb:#D1FAE5;display:grid;grid-template-columns:auto minmax(220px,1fr) auto;gap:14px 28px;align-items:center;padding:18px 22px;margin:0 0 14px;border-radius:22px;background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);box-shadow:0 1px 2px rgba(20,20,60,.04),0 12px 32px -14px rgba(40,40,110,.22)}
+.qbar.q-warn{--g1:#FBBF24;--g2:#F97316;--sc:#B45309;--sb:#FEF3C7}
+.qbar.q-full{--g1:#FB7185;--g2:#E11D48;--sc:#fff;--sb:#E11D48}
+.qbar.q-none{--g1:#C7CBDA;--g2:#A9AEC2;--sc:var(--muted);--sb:var(--surface2)}
+.qhead{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.qt{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.2px}
+.qnum{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:48px;line-height:.95;letter-spacing:-.5px;white-space:nowrap}
+.qnum small{font-size:19px;color:var(--muted);font-weight:600;margin-left:4px;letter-spacing:0}
+.qbar.q-full .qnum{color:#E11D48}
+.qmid{display:flex;flex-direction:column;gap:8px;min-width:0}
+.qtrack{position:relative;height:16px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.qtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--g1),var(--g2));box-shadow:0 0 16px -2px var(--g2);transition:width .3s}
+.qtrack i:after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px)}
+.qtk{position:relative;height:16px;font-size:12px;font-weight:600;color:var(--muted);opacity:.85}
+.qtk span{position:absolute;top:0;transform:translateX(-50%)}.qtk span:first-child{transform:none}.qtk span:last-child{transform:translateX(-100%)}
+.qchips{display:flex;flex-wrap:wrap;gap:8px}
+.qchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;background:var(--surface2);color:var(--muted)}
+.qchip b{color:var(--ink);font-family:var(--display);font-variant-numeric:tabular-nums}
+.qright{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.qpill{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;color:var(--sc);background:var(--sb);white-space:nowrap}
+.qpill:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.qcap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.qstep{display:inline-flex;align-items:center;background:var(--surface2);border-radius:12px;padding:4px;gap:2px}
+.qstep button{appearance:none;width:34px;height:34px;border:0;border-radius:9px;background:var(--surface);font-size:20px;line-height:1;color:var(--accent);cursor:pointer;box-shadow:0 1px 2px rgba(20,20,60,.12)}
+.qstep button:hover{filter:brightness(.96)}
+.qstep input{width:58px;border:0!important;background:transparent!important;text-align:center;font:700 20px var(--display);padding:4px 0!important;font-variant-numeric:tabular-nums}
+.qsave{appearance:none;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;padding:9px 16px;cursor:pointer;box-shadow:0 6px 14px -6px var(--accent)}
+.qsave[disabled]{opacity:.45;box-shadow:none;cursor:default}
+.qdone{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+@media (max-width:760px){.qbar{grid-template-columns:1fr;gap:14px}.qright{align-items:flex-start}.qcap{justify-content:flex-start}.qnum{font-size:40px}}
 /* "ตู้เต็มแล้ว" popup */
-#qPanel .ovb{padding:0;border-top:0;gap:0;overflow:hidden;border-radius:24px;max-width:720px}
-.qhd{background:linear-gradient(135deg,#E2483B,#B3261E);color:#fff;padding:24px 28px;display:flex;align-items:center;gap:18px}
+#qPanel .ovb{padding:0;border-top:0;gap:0;overflow:hidden;border-radius:24px;max-width:720px;box-shadow:0 30px 70px -20px rgba(20,20,60,.55)}
+.qhd{background:linear-gradient(135deg,#FB7185,#E11D48);color:#fff;padding:24px 28px;display:flex;align-items:center;gap:18px}
 .qhd .tr{width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:42px;flex:none}
 .qhd h2{font-size:36px;font-weight:800;line-height:1.1;margin:0;color:#fff}.qhd p{font-size:17px;opacity:.92;margin:4px 0 0}
 .qbd{padding:22px 28px 26px;display:flex;flex-direction:column;gap:18px;overflow:auto}
@@ -328,7 +340,7 @@ table.gt{font-size:14px}
 .qover{display:flex;flex-direction:column;gap:6px}
 .qover .qrow{display:flex;align-items:stretch}
 .qover .qtb2{position:relative;flex:1;height:30px;border-radius:999px 0 0 999px;background:var(--surface2);border:2px solid var(--line);border-right:4px solid var(--ink);overflow:hidden}
-.qover .qtb2 i{position:absolute;left:0;top:0;bottom:0;background:#6B7C85}
+.qover .qtb2 i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#FB7185,#E11D48)}
 .qover em{flex:none;min-width:58px;margin-left:4px;border:3px dashed var(--bo);background:var(--bo-soft);border-radius:0 999px 999px 0;display:flex;align-items:center;justify-content:center;color:var(--bo);font-weight:800;font-style:normal;font-size:15px}
 .qover .t{font-size:15px;color:var(--muted)}.qover .t b{color:var(--ink)}
 .qwarn{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:15px}
@@ -522,7 +534,7 @@ body.compact .qin{max-width:none}body.compact .spn{width:12px}body.compact .qc .
 
 <div class="wrap">
   <div class="top">
-    <div><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBsYW4gb3JkZXIgbG9nbyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRGNDZFNSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjN0MzQUVEIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjREIyNzc3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2cpIi8+CjxwYXRoIGQ9Ik0xNjQgNDEyVjExMmgxMTJhOTYgOTYgMCAwIDEgMCAxOTJoLTExMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjU2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTI2MiAzNzJsMzggMzYgODAtODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==" alt="" width="40" height="40"><h1>Plan order</h1></div><p>อัปโหลดข้อมูลแต่ละรอบ ดูว่า BO เพิ่มเท่าไหร่ สั่งไปแล้วหรือยัง แล้วให้หน้าร้านกรอก Plan order</p></div>
+    <div><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBsYW4gb3JkZXIgbG9nbyI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRGNDZFNSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjN0MzQUVEIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjREIyNzc3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2cpIi8+CjxwYXRoIGQ9Ik0xNjQgNDEyVjExMmgxMTJhOTYgOTYgMCAwIDEgMCAxOTJoLTExMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjU2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTI2MiAzNzJsMzggMzYgODAtODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==" alt="" width="40" height="40"><h1>Plan order</h1><span class="appver" title="เวอร์ชันของแอป">v41</span></div><p>อัปโหลดข้อมูลแต่ละรอบ ดูว่า BO เพิ่มเท่าไหร่ สั่งไปแล้วหรือยัง แล้วให้หน้าร้านกรอก Plan order</p></div>
     <div class="rail" id="rail">
       <button class="step" data-step="1" title="อัปโหลดข้อมูล"><b>1</b>อัปโหลดข้อมูล</button>
       <button class="step" data-step="2" title="เทียบ BO"><b>2</b>เทียบ BO</button>
@@ -1744,7 +1756,7 @@ async function commitOS(reasons){
 setInterval(()=>{if(S.run&&S.step===3&&isLocked(S.run)!==S.lockShown&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#tb3'))){renderRunSel();renderS3()}},30000);
 $('runSel').addEventListener('change',()=>selectRun($('runSel').value));
 async function selectRun(id){
-  S.runId=id||null;S.run=S.runs.find(r=>r.id===id)||null;S.addCode=null;S.plans=new Map();S.orders=new Map();S.rows=[];S.rows0=[];
+  S.runId=id||null;S.run=S.runs.find(r=>r.id===id)||null;S.addCode=null;S.capDraft=null;S.plans=new Map();S.orders=new Map();S.rows=[];S.rows0=[];
   if(S.unsubPlans){S.unsubPlans();S.unsubPlans=null}if(S.unsubOrders){S.unsubOrders();S.unsubOrders=null}
   if(!S.run){renderS3();return}
   const mk=arr=>{const r=arr.map(rowObj);if(S.run&&S.run.first)r.forEach(o=>{o.cat='';o.delta=0});return r};
@@ -2206,19 +2218,21 @@ function paintQuota(){
   const cap=capOf(),u=palletUse(),lock=isLocked(S.run),admin=S.canEdit;
   if(document.activeElement&&document.activeElement.id==='capIn'){paintQNotes();return}
   if(cap==null&&!admin){bar.hidden=true}else{
-    bar.hidden=false;const r=cap?u.pal/cap:0,st=cap==null?'':r>=1?'q-full':r>=.8?'q-warn':'';
+    bar.hidden=false;const r=cap?u.pal/cap:0,st=cap==null?'q-none':r>=1?'q-full':r>=.8?'q-warn':'';
     bar.className='qbar '+st;
     const pill=cap==null?'ยังไม่กำหนด':r>=1?'ตู้เต็มแล้ว':r>=.8?'ใกล้เต็ม':'ยังว่าง';
-    const lab=admin&&!lock?'<div class="qlab"><b>ตู้รอบนี้</b><span class="qcapin"><label for="capIn">ใส่ได้</label><input type="text" id="capIn" inputmode="numeric" value="'+(cap==null?'':cap)+'" placeholder="–" aria-label="จำนวนพาเลทที่ใส่ได้">พาเลท <button type="button" class="btn sm primary" id="capSave">บันทึก</button></span></div>'
-      :'<div class="qlab"><b>ตู้รอบนี้</b><span>ใส่ได้ '+(cap==null?'–':fmt(cap))+' พาเลท</span></div>';
-    let mid;
-    if(cap!=null&&cap>0){const pct=Math.min(100,r*100),tk=qTicks(cap);
-      mid='<div class="qtrack" aria-hidden="true"><div class="qtb"><i style="width:'+pct+'%"></i>'+tk.slice(1,-1).map(v=>'<s style="left:'+(v/cap*100)+'%"></s>').join('')+'</div><div class="qtk">'+tk.map(v=>'<span style="left:'+(v/cap*100)+'%">'+fmt(v)+'</span>').join('')+'</div></div>'+
-        '<div class="qbig" role="status"><div class="n">'+fmt(u.pal)+' <small>/ '+fmt(cap)+' พาเลท</small></div><div class="s">'+(u.pal>cap?'เกินไป <b>'+fmt(u.pal-cap)+'</b> พาเลท':'เหลือใส่ได้อีก <b>'+fmt(cap-u.pal)+'</b> พาเลท')+'</div></div>'}
-    else mid='<div class="qbig"><div class="n">'+fmt(u.pal)+' <small>พาเลท</small></div><div class="s">ยังไม่ได้กำหนดจำนวนพาเลท หน้าร้านกรอกได้ไม่จำกัด</div></div>';
-    bar.innerHTML='<div class="qic" aria-hidden="true">🚚</div>'+lab+mid+
-      '<div class="qside"><span class="qpill">'+pill+'</span><span class="ql">ลังเศษ <b>'+fmt(u.loose)+'</b> ลัง</span>'+
-      (!admin&&!lock&&cap!=null?'<button type="button" class="btn sm qdone" id="qDoneBtn">✅ แจ้งฝ่ายระบบว่ากรอกเสร็จแล้ว</button>':'')+'</div>'}
+    const head='<div class="qhead"><span class="qt">🚚 ตู้รอบนี้ · ใช้ไปแล้ว</span><div class="qnum" role="status">'+fmt(u.pal)+'<small>'+(cap!=null?'/ '+fmt(cap)+' ':'')+'พาเลท</small></div></div>';
+    let mid='<div class="qmid">';
+    if(cap!=null&&cap>0){const tk=qTicks(cap);
+      mid+='<div class="qtrack" aria-hidden="true"><i style="width:'+Math.min(100,r*100)+'%"></i></div><div class="qtk" aria-hidden="true">'+tk.map(v=>'<span style="left:'+(v/cap*100)+'%">'+fmt(v)+'</span>').join('')+'</div>'+
+        '<div class="qchips"><span class="qchip">'+(u.pal>cap?'เกินไป <b>'+fmt(u.pal-cap)+'</b> พาเลท':'เหลือใส่ได้อีก <b>'+fmt(cap-u.pal)+'</b> พาเลท')+'</span><span class="qchip">ลังเศษ <b>'+fmt(u.loose)+'</b> ลัง</span></div>'}
+    else mid+='<div class="qchips"><span class="qchip">ยังไม่ได้กำหนดจำนวนพาเลท หน้าร้านกรอกได้ไม่จำกัด</span><span class="qchip">ลังเศษ <b>'+fmt(u.loose)+'</b> ลัง</span></div>';
+    mid+='</div>';
+    const dv=S.capDraft!=null?S.capDraft:(cap==null?'':String(cap));
+    const right='<div class="qright"><span class="qpill">'+pill+'</span>'+
+      (admin&&!lock?'<div class="qcap"><span class="qt">ตู้ใส่ได้</span><span class="qstep"><button type="button" data-cs="-1" aria-label="ลด 1 พาเลท">−</button><input type="text" id="capIn" inputmode="numeric" value="'+dv+'" placeholder="–" aria-label="จำนวนพาเลทที่ใส่ได้"><button type="button" data-cs="1" aria-label="เพิ่ม 1 พาเลท">+</button></span><button type="button" class="qsave" id="capSave"'+(dv===(cap==null?'':String(cap))?' disabled':'')+'>บันทึก</button></div>'
+        :(!admin&&!lock&&cap!=null?'<button type="button" class="qdone" id="qDoneBtn">✅ แจ้งฝ่ายระบบว่ากรอกเสร็จแล้ว</button>':''))+'</div>';
+    bar.innerHTML=head+mid+right}
   paintQNotes();}
 function qWho(id){return S.names&&S.names[id]||'หน้าร้าน'}
 function paintQNotes(){
@@ -2285,13 +2299,16 @@ $('qBody').addEventListener('click',async e=>{const id=e.target.id;
 $('qBody').addEventListener('input',e=>{if(e.target.id==='qAskN')e.target.value=e.target.value.replace(/\D+/g,'')});
 $('qBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='qAskN'){e.preventDefault();$('qAskSend').click()}if(e.key==='Escape')qClose()});
 $('quotaBar').addEventListener('click',async e=>{
+  const sb=e.target.closest('[data-cs]');
+  if(sb){const cur=parseInt($('capIn').value,10),base=isNaN(cur)?(capOf()||0):cur;S.capDraft=String(Math.max(0,base+Number(sb.dataset.cs)));paintQuota();return}
   if(e.target.id==='qDoneBtn')sendDone();
   else if(e.target.id==='capSave'){const v=$('capIn').value.trim(),n=v===''?null:parseInt(v,10);
     if(v!==''&&!(n>=0)){$('s3msg').textContent='ใส่จำนวนพาเลทเป็นตัวเลข';return}
+    S.capDraft=null;
     try{if(n==null){S.run.palletCap=null;paintQuota();if(S.db&&S.runId!=='local'){const FV=firebase.firestore.FieldValue;await S.db.doc('runs/'+S.runId).update({palletCap:FV.delete()})}}
       else await setCap(n,false);$('s3msg').textContent='บันทึกจำนวนพาเลทแล้ว ✓'}
     catch(err){$('s3msg').textContent='บันทึกไม่ได้ ลองใหม่อีกครั้ง'}}});
-$('quotaBar').addEventListener('input',e=>{if(e.target.id==='capIn')e.target.value=e.target.value.replace(/\D+/g,'')});
+$('quotaBar').addEventListener('input',e=>{if(e.target.id==='capIn'){e.target.value=e.target.value.replace(/\D+/g,'');S.capDraft=e.target.value;const c=capOf();$('capSave').disabled=e.target.value===(c==null?'':String(c))}});
 $('quotaBar').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='capIn'){e.preventDefault();$('capSave').click()}});
 $('qNotes').addEventListener('click',async e=>{const b=e.target.closest('[data-qa]');if(!b)return;const row=b.closest('[data-q]'),id=row.dataset.q,r=S.qreq.find(x=>x.id===id);if(!r)return;const a=b.dataset.qa;
   try{
